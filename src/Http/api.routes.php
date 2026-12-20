@@ -7,10 +7,10 @@ Route::prefix('agreement')->group(
                 Route::get('/', 'Contracts\ContractsController@index');
                 Route::get('/actions', 'Contracts\ContractsController@getActions');
 
-                Route::get('{agreement_contracts}/tags ', 'Contracts\ContractsController@tags');
-                Route::post('{agreement_contracts}/tags ', 'Contracts\ContractsController@saveTags');
-                Route::get('{agreement_contracts}/addresses ', 'Contracts\ContractsController@addresses');
-                Route::post('{agreement_contracts}/addresses ', 'Contracts\ContractsController@saveAddresses');
+                Route::get('{agreement_contracts}/tags', 'Contracts\ContractsController@tags');
+                Route::post('{agreement_contracts}/tags', 'Contracts\ContractsController@saveTags');
+                Route::get('{agreement_contracts}/addresses', 'Contracts\ContractsController@addresses');
+                Route::post('{agreement_contracts}/addresses', 'Contracts\ContractsController@saveAddresses');
 
                 Route::get('/{agreement_contracts}/{subObjects}', 'Contracts\ContractsController@relatedObjects');
                 Route::get('/{agreement_contracts}', 'Contracts\ContractsController@show');
@@ -28,10 +28,10 @@ Route::prefix('agreement')->group(
                 Route::get('/', 'Templates\TemplatesController@index');
                 Route::get('/actions', 'Templates\TemplatesController@getActions');
 
-                Route::get('{agreement_templates}/tags ', 'Templates\TemplatesController@tags');
-                Route::post('{agreement_templates}/tags ', 'Templates\TemplatesController@saveTags');
-                Route::get('{agreement_templates}/addresses ', 'Templates\TemplatesController@addresses');
-                Route::post('{agreement_templates}/addresses ', 'Templates\TemplatesController@saveAddresses');
+                Route::get('{agreement_templates}/tags', 'Templates\TemplatesController@tags');
+                Route::post('{agreement_templates}/tags', 'Templates\TemplatesController@saveTags');
+                Route::get('{agreement_templates}/addresses', 'Templates\TemplatesController@addresses');
+                Route::post('{agreement_templates}/addresses', 'Templates\TemplatesController@saveAddresses');
 
                 Route::get('/{agreement_templates}/{subObjects}', 'Templates\TemplatesController@relatedObjects');
                 Route::get('/{agreement_templates}', 'Templates\TemplatesController@show');
@@ -49,10 +49,10 @@ Route::prefix('agreement')->group(
                 Route::get('/', 'Webhooks\WebhooksController@index');
                 Route::get('/actions', 'Webhooks\WebhooksController@getActions');
 
-                Route::get('{agreement_webhooks}/tags ', 'Webhooks\WebhooksController@tags');
-                Route::post('{agreement_webhooks}/tags ', 'Webhooks\WebhooksController@saveTags');
-                Route::get('{agreement_webhooks}/addresses ', 'Webhooks\WebhooksController@addresses');
-                Route::post('{agreement_webhooks}/addresses ', 'Webhooks\WebhooksController@saveAddresses');
+                Route::get('{agreement_webhooks}/tags', 'Webhooks\WebhooksController@tags');
+                Route::post('{agreement_webhooks}/tags', 'Webhooks\WebhooksController@saveTags');
+                Route::get('{agreement_webhooks}/addresses', 'Webhooks\WebhooksController@addresses');
+                Route::post('{agreement_webhooks}/addresses', 'Webhooks\WebhooksController@saveAddresses');
 
                 Route::get('/{agreement_webhooks}/{subObjects}', 'Webhooks\WebhooksController@relatedObjects');
                 Route::get('/{agreement_webhooks}', 'Webhooks\WebhooksController@show');
