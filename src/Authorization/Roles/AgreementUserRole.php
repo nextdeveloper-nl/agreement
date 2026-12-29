@@ -44,6 +44,21 @@ class AgreementUserRole extends AbstractRole implements IAuthorizationRole
             return;
         }
 
+        if ($table == 'agreement_contracts') {
+            $userId = UserHelper::me()->id;
+
+            //  Contracts of the current account. Old rows have no account, so their own user still sees them.
+            $builder->where(function (Builder $q) use ($accountId, $userId) {
+                $q->where('agreement_contracts.iam_account_id', $accountId)
+                    ->orWhere(function (Builder $legacy) use ($userId) {
+                        $legacy->whereNull('agreement_contracts.iam_account_id')
+                            ->where('agreement_contracts.iam_user_id', $userId);
+                    });
+            });
+
+            return;
+        }
+
         if (\NextDeveloper\Commons\Helpers\DatabaseHelper::isColumnExists($table, 'iam_account_id')) {
             $builder->where($table . '.iam_account_id', $accountId);
 
@@ -52,45 +67,6 @@ class AgreementUserRole extends AbstractRole implements IAuthorizationRole
 
         //  Unknown table without an owner column: fail closed.
         $builder->whereRaw('1 = 0');
-    }
-
-    /**
-     * Shared templates (no owner) are readable by every agreement-user, but only the owning account may write them.
-     * A template can never be created for, or moved to, another account (or to "no owner").
-     */
-    private function ownsTemplate(Model $model): bool
-    {
-        $accountId = (int) UserHelper::currentAccount()->id;
-
-        return (int) $model->getOriginal('iam_account_id', $model->iam_account_id) === $accountId
-            && (int) $model->iam_account_id === $accountId;
-    }
-
-    public function checkCreatePolicy(Users $user, Model $model): bool
-    {
-        if ($model->getTable() == 'agreement_templates' && (int) $model->iam_account_id !== (int) UserHelper::currentAccount()->id) {
-            return false;
-        }
-
-        return parent::checkCreatePolicy($user, $model);
-    }
-
-    public function checkUpdatePolicy(Model $model, Users $user): bool
-    {
-        if ($model->getTable() == 'agreement_templates' && ! $this->ownsTemplate($model)) {
-            return false;
-        }
-
-        return parent::checkUpdatePolicy($model, $user);
-    }
-
-    public function checkDeletePolicy(Model $model, Users $user): bool
-    {
-        if ($model->getTable() == 'agreement_templates' && ! $this->ownsTemplate($model)) {
-            return false;
-        }
-
-        return parent::checkDeletePolicy($model, $user);
     }
 
     public function checkPrivileges(?Users $users = null)
@@ -105,19 +81,11 @@ class AgreementUserRole extends AbstractRole implements IAuthorizationRole
 
     public function allowedOperations() :array
     {
+        //  Read only. Contracts are created and signed by the platform (runAsAdmin), and a template's
+        //  `class` column is instantiated by the server, so users must never write it.
         return [
             'agreement_contracts:read',
-            'agreement_contracts:create',
-            'agreement_contracts:update',
-            'agreement_contracts:delete',
             'agreement_templates:read',
-            'agreement_templates:create',
-            'agreement_templates:update',
-            'agreement_templates:delete',
-            'agreement_webhooks:read',
-            'agreement_webhooks:create',
-            'agreement_webhooks:update',
-            'agreement_webhooks:delete',
         ];
     }
 
