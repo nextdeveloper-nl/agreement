@@ -17,4 +17,12 @@ return [
         ],
     ],
 
+    'scopes' => [
+        'global' => [
+            //  Without this the agreement models are not filtered at all: every user reads every account's records.
+            '\NextDeveloper\IAM\Database\Scopes\AuthorizationScope',
+            '\NextDeveloper\Commons\Database\GlobalScopes\LimitScope',
+        ],
+    ],
+
 ];
